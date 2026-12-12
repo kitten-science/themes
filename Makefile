@@ -14,7 +14,7 @@ git-hook:
 	echo "make pretty" > .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
 
 pretty: node_modules/.package-lock.json
-	npm exec -- biome check --write --no-errors-on-unmatched
+	npm exec -- biome check --no-errors-on-unmatched --unsafe --write
 	npm exec -- stylelint --fix source/**.{css,scss} || true
 	npm pkg fix
 
